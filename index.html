@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Audio Dictionary Pro</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f2f6ff;
+    }
+
+    header {
+      background: #1e3a8a;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    #searchBox {
+      width: 80%;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+
+    .container {
+      padding: 20px;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: 0.2s;
+    }
+
+    .card:hover {
+      transform: scale(1.01);
+    }
+
+    .word {
+      font-size: 20px;
+      font-weight: bold;
+      color: #1e3a8a;
+    }
+
+    .meaning {
+      margin: 5px 0 10px;
+      color: #444;
+    }
+
+    button {
+      padding: 8px 12px;
+      border: none;
+      background: #2563eb;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1e40af;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>📘 Audio Dictionary Pro</h1>
+  <input type="text" id="searchBox" onkeyup="searchWord()" placeholder="Search a word...">
+</header>
+
+<div class="container" id="wordList">
+
+  <div class="card">
+    <div class="word">Apple</div>
+    <div class="meaning">A round fruit that is usually red, green, or yellow.</div>
+    <button onclick="speak('Apple. A round fruit usually red green or yellow')">🔊 Listen</button>
+  </div>
+
+  <div class="card">
+    <div class="word">Brave</div>
+    <div class="meaning">Showing courage and not being afraid.</div>
+    <button onclick="speak('Brave. Showing courage and not being afraid')">🔊 Listen</button>
+  </div>
+
+  <div class="card">
+    <div class="word">Curious</div>
+    <div class="meaning">Wanting to know or learn something.</div>
+    <button onclick="speak('Curious. Wanting to know or learn something')">🔊 Listen</button>
+  </div>
+
+  <div class="card">
+    <div class="word">Dream</div>
+    <div class="meaning">Thoughts or images in your mind while sleeping or wishes you want to achieve.</div>
+    <button onclick="speak('Dream. Thoughts or images while sleeping or wishes you want to achieve')">🔊 Listen</button>
+  </div>
+
+  <div class="card">
+    <div class="word">Energy</div>
+    <div class="meaning">Power used to do work or stay active.</div>
+    <button onclick="speak('Energy. Power used to do work or stay active')">🔊 Listen</button>
+  </div>
+
+  <div class="card">
+    <div class="word">Focus</div>
+    <div class="meaning">To give full attention to something.</div>
+    <button onclick="speak('Focus. To give full attention to something')">🔊 Listen</button>
+  </div>
+
+  <div class="card">
+    <div class="word">Kindness</div>
+    <div class="meaning">Being friendly, generous, and considerate.</div>
+    <button onclick="speak('Kindness. Being friendly generous and considerate')">🔊 Listen</button>
+  </div>
+
+</div>
+
+<script>
+  function speak(text) {
+    let speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "en-US";
+    speech.rate = 0.9;
+    window.speechSynthesis.speak(speech);
+  }
+
+  function searchWord() {
+    let input = document.getElementById("searchBox").value.toLowerCase();
+    let cards = document.getElementsByClassName("card");
+
+    for (let i = 0; i < cards.length; i++) {
+      let word = cards[i].getElementsByClassName("word")[0].innerText.toLowerCase();
+
+      if (word.includes(input)) {
+        cards[i].style.display = "block";
+      } else {
+        cards[i].style.display = "none";
+      }
+    }
+  }
+</script>
+
+</body>
+</html>
